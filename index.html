@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Physiques | Premium Gym in Chelidanga, Asansol</title>
+  <meta name="description" content="Divine Physiques — Chelidanga's premium luxury fitness center. 4.7★ rated. Sculpt your divine form with expert coaches, premium equipment, and an elite wellness experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --violet: #7c2d9e;
+      --violet-light: #a855f7;
+      --rose: #e879a8;
+      --rose-gold: #c4885c;
+      --gradient: linear-gradient(135deg, var(--violet), var(--rose));
+      --glow: rgba(168,85,247,0.25);
+      --dark: #0d0810;
+      --dark2: #140d1a;
+      --card: #1a1024;
+      --text: #f5e8ff;
+      --muted: #7a6090;
+      --border: rgba(168,85,247,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2.5rem; background: rgba(13,8,16,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--violet-light); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--violet-light); }
+    .nav-cta { background: var(--gradient); color: #fff; padding: 0.6rem 1.4rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: opacity 0.2s, transform 0.2s; }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('hero.png') center/cover no-repeat; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,8,16,0.95) 0%, rgba(13,8,16,0.78) 50%, rgba(124,45,158,0.25) 100%); }
+    /* Shimmer particles */
+    .particle { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(196,136,92,0.6), transparent); animation: sparkle 3s ease-in-out infinite; }
+    .particle:nth-child(1) { width: 4px; height: 4px; top: 20%; left: 15%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 3px; height: 3px; top: 40%; left: 80%; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 5px; height: 5px; top: 60%; left: 30%; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 3px; height: 3px; top: 75%; left: 70%; animation-delay: 0.5s; }
+    @keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+
+    .hero-content { position: relative; z-index: 1; max-width: 780px; padding: 8rem 2.5rem 4rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.35); padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1.5rem; font-size: 0.8rem; font-weight: 500; color: var(--violet-light); letter-spacing: 2px; font-family: 'Cormorant Garamond', serif; animation: fadeUp 0.6s ease both; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; font-weight: 700; animation: fadeUp 0.7s ease 0.1s both; }
+    .hero h1 em { font-style: italic; color: var(--violet-light); }
+    .hero h1 .rose { color: var(--rose); }
+    .hero-sub { margin-top: 1.5rem; font-size: 1.1rem; color: #c4a8e0; line-height: 1.75; max-width: 520px; animation: fadeUp 0.7s ease 0.2s both; }
+    .hero-actions { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.3s both; }
+    .btn-primary { background: var(--gradient); color: #fff; padding: 0.85rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 24px var(--glow); transition: opacity 0.2s, transform 0.2s; }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(168,85,247,0.4); color: var(--violet-light); padding: 0.85rem 2rem; border-radius: 50px; font-weight: 500; font-size: 1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: border-color 0.2s, background 0.2s; }
+    .btn-outline:hover { border-color: var(--violet-light); background: rgba(168,85,247,0.1); }
+
+    .stats-bar { background: var(--dark2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 2.5rem; }
+    .stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item { text-align: center; padding: 0.5rem; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; color: var(--violet-light); line-height: 1; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.3rem; }
+
+    section { padding: 5rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag { font-size: 0.75rem; font-weight: 500; color: var(--rose); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 0.75rem; font-family: 'Cormorant Garamond', serif; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; margin-bottom: 1rem; }
+    .section-desc { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 560px; }
+
+    .services-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .service-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+    .service-card:hover { transform: translateY(-4px); border-color: rgba(168,85,247,0.4); box-shadow: 0 8px 32px var(--glow); }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-title { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--violet-light); }
+    .service-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img-wrap { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(124,45,158,0.2); }
+    .about-img-wrap img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .about-img-overlay { position: absolute; bottom: 1.5rem; left: 1.5rem; background: rgba(13,8,16,0.9); border: 1px solid rgba(168,85,247,0.3); backdrop-filter: blur(12px); border-radius: 14px; padding: 1rem 1.5rem; }
+    .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .feature-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .feature-check { width: 28px; height: 28px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 0.75rem; font-weight: 700; margin-top: 2px; }
+    .feature-text strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+    .feature-text span { color: var(--muted); font-size: 0.85rem; }
+
+    .testimonials-bg { background: var(--dark2); }
+    .testimonials-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .testimonial-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; }
+    .testimonial-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 1rem; }
+    .testimonial-text { color: #c4a8e0; font-size: 0.92rem; line-height: 1.75; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; }
+    .testimonial-author { margin-top: 1.2rem; display: flex; align-items: center; gap: 0.75rem; }
+    .testimonial-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #fff; }
+    .testimonial-name { font-weight: 600; font-size: 0.9rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+    .testimonial-meta { font-size: 0.75rem; color: var(--muted); }
+
+    .cta-section { background: linear-gradient(135deg, #200d2e, #7c2d9e, #c4885c20); padding: 5rem 2.5rem; text-align: center; border-top: 1px solid rgba(168,85,247,0.2); }
+    .cta-section h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+    .btn-white { background: #fff; color: var(--violet); padding: 0.85rem 2.5rem; border-radius: 50px; font-weight: 600; font-size: 1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon { width: 44px; height: 44px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.25); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-family: 'Cormorant Garamond', serif; letter-spacing: 2px; }
+    .contact-value { font-weight: 500; margin-top: 0.2rem; }
+    .map-embed { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+    .map-embed iframe { width: 100%; height: 300px; border: none; display: block; }
+
+    footer { background: #080410; padding: 2rem 2.5rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--violet-light); letter-spacing: 2px; }
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 768px) { .about-grid, .location-grid { grid-template-columns: 1fr; } .stats-inner { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } section { padding: 3.5rem 1.5rem; } }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-logo">Divine Physiques</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Programs</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <a href="https://www.google.com/maps/search/?api=1&query=Divine%20Physiques&query_place_id=ChIJxawtShQf9zkRHdMtTIqL04U" class="nav-cta" target="_blank" rel="noopener">Begin Your Journey</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ 4.7 Rated · 38 Reviews · Chelidanga, Asansol ✦</div>
+      <h1>Sculpt Your<br/><em>Divine</em><br/><span class="rose">Physique.</span></h1>
+      <p class="hero-sub">Where luxury meets transformation. Chelidanga's most refined fitness experience — crafted for those who believe their body is a masterpiece worth perfecting.</p>
+      <div class="hero-actions">
+        <a href="https://www.google.com/maps/search/?api=1&query=Divine%20Physiques&query_place_id=ChIJxawtShQf9zkRHdMtTIqL04U" class="btn-primary" target="_blank" rel="noopener">🗺️ Visit Us</a>
+        <a href="#services" class="btn-outline">Discover Programs →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">4.7★</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat-item"><div class="stat-num">38+</div><div class="stat-label">Reviews</div></div>
+      <div class="stat-item"><div class="stat-num">400+</div><div class="stat-label">Members</div></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Transformations</div></div>
+    </div>
+  </div>
+
+  <section id="about" style="background:var(--dark2);">
+    <div class="section-inner">
+      <div class="about-grid reveal">
+        <div class="about-img-wrap">
+          <img src="hero.png" alt="Divine Physiques gym interior" />
+          <div class="about-img-overlay">
+            <div style="color:#f59e0b; font-family:'Cormorant Garamond',serif; font-size:1.1rem;">★★★★★</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.4rem; color:var(--violet-light);">4.7 / 5.0</div>
+            <div style="font-size:0.75rem; color:var(--muted);">38 Google Reviews</div>
+          </div>
+        </div>
+        <div>
+          <p class="section-tag">Our Philosophy</p>
+          <h2 class="section-title">Your Body Is A <em style="color:var(--violet-light)">Masterpiece</em></h2>
+          <p class="section-desc">Divine Physiques on SB Gorai Road is Chelidanga's most elegant fitness sanctuary. We bring together premium equipment, personalized coaching, and a luxurious environment to help you sculpt the physique you've always envisioned.</p>
+          <div class="about-features">
+            <div class="feature-item"><div class="feature-check">✦</div><div class="feature-text"><strong>Premium Facilities</strong><span>Marble-inspired interiors, high-end equipment, immaculate cleanliness</span></div></div>
+            <div class="feature-item"><div class="feature-check">✦</div><div class="feature-text"><strong>Elite Physique Coaching</strong><span>Expert coaches specializing in body sculpting, symmetry, and proportion</span></div></div>
+            <div class="feature-item"><div class="feature-check">✦</div><div class="feature-text"><strong>Holistic Wellness</strong><span>Nutrition, lifestyle, and mental wellness guidance as part of your program</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-tag reveal">Programs</p>
+      <h2 class="section-title reveal">Crafted for <em style="color:var(--violet-light)">Perfection</em></h2>
+      <div class="services-grid">
+        <div class="service-card reveal"><div class="service-icon">💎</div><div class="service-title">Physique Sculpting</div><div class="service-desc">Advanced body sculpting programs focused on symmetry, proportion, and aesthetic development.</div></div>
+        <div class="service-card reveal"><div class="service-icon">🌸</div><div class="service-title">Women's Fitness</div><div class="service-desc">Specialized programs for women — toning, strength, and confidence in a comfortable environment.</div></div>
+        <div class="service-card reveal"><div class="service-icon">🏋️</div><div class="service-title">Elite Bodybuilding</div><div class="service-desc">Competition-prep and advanced bodybuilding protocols for the most dedicated athletes.</div></div>
+        <div class="service-card reveal"><div class="service-icon">🧘</div><div class="service-title">Mind-Body Wellness</div><div class="service-desc">Yoga, stretching, and mindfulness sessions that complement your physical training.</div></div>
+        <div class="service-card reveal"><div class="service-icon">✨</div><div class="service-title">VIP Personal Training</div><div class="service-desc">Exclusive one-on-one sessions with our top coaches for premium, personalized results.</div></div>
+        <div class="service-card reveal"><div class="service-icon">🥗</div><div class="service-title">Nutrition Science</div><div class="service-desc">Scientific nutrition planning tailored to your physique goals, metabolism, and lifestyle.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials-bg">
+    <div class="section-inner">
+      <p class="section-tag reveal">Member Experiences</p>
+      <h2 class="section-title reveal">Stories of <em style="color:var(--violet-light)">Transformation</em></h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Divine Physiques truly lives up to its name. The coaching is exceptional and the environment is absolutely beautiful. I've never felt more motivated to train!"</p><div class="testimonial-author"><div class="testimonial-avatar">P</div><div><div class="testimonial-name">Priyanka Pal</div><div class="testimonial-meta">Member · Physique Sculpting</div></div></div></div>
+        <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The coaches here understand body aesthetics on another level. My physique has transformed dramatically and I couldn't be happier with the results!"</p><div class="testimonial-author"><div class="testimonial-avatar">A</div><div><div class="testimonial-name">Arnab Sen</div><div class="testimonial-meta">Member · Elite Bodybuilding</div></div></div></div>
+        <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"A gym that truly understands what it means to create a divine physique. Premium atmosphere, incredible equipment, and coaches who are true professionals."</p><div class="testimonial-author"><div class="testimonial-avatar">S</div><div><div class="testimonial-name">Sneha Biswas</div><div class="testimonial-meta">Member · Women's Fitness</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <h2>Begin Your <em>Divine</em> Journey</h2>
+    <p>Your masterpiece awaits. Come to Divine Physiques and let us help you sculpt the body of your dreams.</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Divine%20Physiques&query_place_id=ChIJxawtShQf9zkRHdMtTIqL04U" class="btn-white" target="_blank" rel="noopener">✦ Visit Divine Physiques</a>
+  </div>
+
+  <section id="location">
+    <div class="section-inner">
+      <p class="section-tag reveal">Find Our Sanctuary</p>
+      <h2 class="section-title reveal">Visit <em style="color:var(--violet-light)">Divine</em></h2>
+      <div class="location-grid">
+        <div class="contact-info reveal">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">SB Gorai Rd, Near Opendra Nath School Upper, Chelidanga, Asansol, West Bengal 713304</div></div></div>
+          <div class="contact-item"><div class="contact-icon">⏰</div><div><div class="contact-label">Hours</div><div class="contact-value">Mon–Sat: 5:30 AM – 9:30 PM<br/>Sunday: 6:00 AM – 12:00 PM</div></div></div>
+          <div class="contact-item"><div class="contact-icon">⭐</div><div><div class="contact-label">Rating</div><div class="contact-value">4.7 stars on Google (38 reviews)</div></div></div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Divine%20Physiques&query_place_id=ChIJxawtShQf9zkRHdMtTIqL04U" class="btn-primary" target="_blank" rel="noopener" style="align-self:flex-start;">🗺️ Open in Maps</a>
+        </div>
+        <div class="map-embed reveal"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=Divine+Physiques+Chelidanga+Asansol" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Divine Physiques</div>
+    <div class="footer-copy">© 2025 Divine Physiques. SB Gorai Road, Chelidanga, Asansol, West Bengal</div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 60); observer.unobserve(e.target); } }); }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
